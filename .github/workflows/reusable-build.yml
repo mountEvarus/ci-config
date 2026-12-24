@@ -10,7 +10,7 @@
 #     workflow_dispatch:
 #   jobs:
 #     build:
-#       uses: <owner>/ci-config/.github/workflows/reusable-build.yml@main
+#       uses: <owner>/ci-config/.github/workflows/reusable-build.yml@v1
 #       with:
 #         image-name: ghcr.io/<owner>/<service>
 #       secrets: inherit

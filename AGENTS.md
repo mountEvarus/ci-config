@@ -25,8 +25,7 @@ docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:latest \
 
 ## Conventions
 
-- Every caller tracks `@main`. A merge here reaches every repo's next CI run at once, including
-  builds of deployed images. Keep changes small and backwards compatible with existing callers.
+- Maintained callers pin a release tag. Publish changes under a new tag and bump callers by pull request.
 - Nothing here may identify the owner: no names, emails, domains, hostnames or NAS paths. Use
   `<owner>` in examples. This repo's own CI does not run the identity gate, so nothing catches
   a slip.
