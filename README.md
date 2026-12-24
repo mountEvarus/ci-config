@@ -5,11 +5,10 @@ to GHCR, and check that nothing private got committed. It holds no data and depl
 
 Notion page: https://app.notion.com/p/41f3d21467878136a521f27e1c1002db
 
-## Callers track `@main`
+## Workflow releases
 
-Every caller uses these workflows at `@main`, and no tags are published. A merge here reaches
-every calling repo's next CI run at once, including the builds of images that get deployed.
-Treat a change here as a change to all of them.
+Tag a commit after CI passes. Keep published tags fixed. To roll out a change, publish a new
+tag and update the workflow reference in each maintained caller by pull request.
 
 Public so that private repositories can call it without the per-repo "Accessible from
 repositories owned by …" setting.
@@ -38,7 +37,7 @@ callers hold no deploy secrets.
 ```yaml
 jobs:
   build:
-    uses: <owner>/ci-config/.github/workflows/reusable-build.yml@main
+    uses: <owner>/ci-config/.github/workflows/reusable-build.yml@v1
     with:
       image-name: ghcr.io/<owner>/<service>
       context: .          # optional, some repos keep the Dockerfile under ./api
@@ -63,7 +62,7 @@ will not catch them, but they are exactly what makes a repository unpublishable 
 ```yaml
 jobs:
   scan:
-    uses: <owner>/ci-config/.github/workflows/secret-scan.yml@main
+    uses: <owner>/ci-config/.github/workflows/secret-scan.yml@v1
     secrets: inherit
 ```
 
